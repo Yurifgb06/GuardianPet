@@ -1,0 +1,6 @@
+@GuardianPet_HostAddress = http://localhost:5202
+
+GET {{GuardianPet_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
