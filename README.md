@@ -1,6 +1,29 @@
-# GuardianPet API
+# GuardianPet
 
-## Visão Geral
+**Veterinary practice management API built with ASP.NET Core.**
+
+![.NET](https://img.shields.io/badge/.NET-8-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![Oracle](https://img.shields.io/badge/Oracle-Database-334155?style=flat-square&logo=oracle&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-334155?style=flat-square&logo=docker&logoColor=white)
+![API](https://img.shields.io/badge/API-REST-334155?style=flat-square&logo=openapiinitiative&logoColor=white)
+
+An academic backend project for managing veterinary practice operations, including users, pets, veterinarians, and appointments. This repository represents the original iteration of GuardianPet.
+
+## Project highlights
+
+- Layered architecture built around controllers, services, repositories, and DTOs.
+- Relational persistence and migrations with Entity Framework Core and Oracle Database.
+- Containerized local development, API documentation, and centralized exception handling.
+
+**Looking for the extended implementation?** See [GuardianPet V2](https://github.com/Yurifgb06/GuardianPetV2) for authentication, auditing, observability, and additional testing.
+
+[Run locally](#executando-localmente) · [Docker setup](#executando-com-docker-compose) · [API endpoints](#endpoints-da-api)
+
+---
+
+## Technical documentation · Portuguese
+
+### Visão Geral
 
 A **GuardianPet API** é um sistema de gerenciamento veterinário desenvolvido com **ASP.NET Core 8**, **Entity Framework Core**, **Oracle Database** e **Docker**.
 
@@ -22,9 +45,9 @@ A API permite o gerenciamento de:
 
 ---
 
-# Tecnologias
+## Tecnologias
 
-## Backend
+### Backend
 
 * ASP.NET Core 8
 * C#
@@ -34,7 +57,7 @@ A API permite o gerenciamento de:
 * Docker
 * Docker Compose
 
-## Arquitetura
+### Arquitetura
 
 * API REST
 * Repository Pattern
@@ -44,7 +67,7 @@ A API permite o gerenciamento de:
 
 ---
 
-# Estrutura do Projeto
+## Estrutura do Projeto
 
 ```txt
 GuardianPet
@@ -69,9 +92,9 @@ GuardianPet
 
 ---
 
-# Funcionalidades Principais
+## Funcionalidades Principais
 
-## Usuários
+### Usuários
 
 * Criar usuário
 * Atualizar usuário
@@ -80,7 +103,7 @@ GuardianPet
 * Buscar por email
 * Buscar por nome
 
-## Pets
+### Pets
 
 * Criar pet
 * Atualizar pet
@@ -88,7 +111,7 @@ GuardianPet
 * Buscar por espécie
 * Buscar por porte
 
-## Veterinários
+### Veterinários
 
 * Criar veterinário
 * Atualizar veterinário
@@ -96,7 +119,7 @@ GuardianPet
 * Buscar por especialidade
 * Buscar por nome
 
-## Consultas
+### Consultas
 
 * Criar consulta
 * Atualizar consulta
@@ -105,7 +128,7 @@ GuardianPet
 
 ---
 
-# Status HTTP
+## Status HTTP
 
 A API utiliza respostas REST padronizadas.
 
@@ -120,7 +143,7 @@ A API utiliza respostas REST padronizadas.
 
 ---
 
-# Middleware Global de Exceções
+## Middleware Global de Exceções
 
 O projeto implementa um middleware global para tratamento de exceções.
 
@@ -136,13 +159,13 @@ Exemplo de resposta:
 
 ---
 
-# Banco de Dados
+## Banco de Dados
 
-## Oracle Database
+### Oracle Database
 
 O projeto utiliza Oracle Database executando em container Docker.
 
-### Imagem Docker
+#### Imagem Docker
 
 ```txt
 gvenzl/oracle-free
@@ -150,9 +173,9 @@ gvenzl/oracle-free
 
 ---
 
-# Executando o Projeto
+## Executando o Projeto
 
-## Requisitos
+### Requisitos
 
 * .NET 8 SDK
 * Docker Desktop
@@ -160,15 +183,15 @@ gvenzl/oracle-free
 
 ---
 
-# Executando Localmente
+## Executando Localmente
 
-## 1. Obter o projeto
+### 1. Obter o projeto
 
 Extraia o arquivo entregue do projeto e abra a pasta que contém `GuardianPet.slnx`.
 
 ---
 
-## 2. Abrir o projeto
+### 2. Abrir o projeto
 
 Abra a solução no:
 
@@ -178,7 +201,7 @@ Visual Studio 2022
 
 ---
 
-## 3. Iniciar Oracle Database
+### 3. Iniciar Oracle Database
 
 ```bash
 docker compose up -d oracle-db
@@ -186,7 +209,7 @@ docker compose up -d oracle-db
 
 ---
 
-## 4. Aplicar migrations
+### 4. Aplicar migrations
 
 ```powershell
 Update-Database
@@ -194,7 +217,7 @@ Update-Database
 
 ---
 
-## 5. Executar API
+### 5. Executar API
 
 Utilize o perfil do Visual Studio:
 
@@ -210,11 +233,11 @@ https://localhost:7143/swagger
 
 ---
 
-# Executando com Docker Compose
+## Executando com Docker Compose
 
 Toda a aplicação pode ser executada utilizando Docker Compose.
 
-## Iniciar containers
+### Iniciar containers
 
 ```bash
 docker compose up -d --build
@@ -224,7 +247,7 @@ As migrations são aplicadas automaticamente pela API na inicialização.
 
 ---
 
-## Swagger
+### Swagger
 
 ```txt
 http://localhost:8080/swagger
@@ -232,7 +255,7 @@ http://localhost:8080/swagger
 
 ---
 
-# Health Check
+## Health Check
 
 ```txt
 GET /health
@@ -246,7 +269,7 @@ Healthy
 
 ---
 
-# Docker Compose
+## Docker Compose
 
 ```yaml
 services:
@@ -261,9 +284,9 @@ services:
 
 ---
 
-# Endpoints da API
+## Endpoints da API
 
-# Usuários
+## Usuários
 
 | Método | Endpoint                                                             |
 | ------ | -------------------------------------------------------------------- |
@@ -277,7 +300,7 @@ services:
 
 ---
 
-# Pets
+## Pets
 
 | Método | Endpoint                     |
 | ------ | ---------------------------- |
@@ -291,7 +314,7 @@ services:
 
 ---
 
-# Veterinários
+## Veterinários
 
 | Método | Endpoint                                                  |
 | ------ | --------------------------------------------------------- |
@@ -305,7 +328,7 @@ services:
 
 ---
 
-# Consultas
+## Consultas
 
 | Método | Endpoint                |
 | ------ | ----------------------- |
@@ -317,9 +340,9 @@ services:
 
 ---
 
-# Exemplos de Requisições
+## Exemplos de Requisições
 
-## Criar Usuário
+### Criar Usuário
 
 ```json
 {
@@ -333,7 +356,7 @@ services:
 
 ---
 
-## Criar Pet
+### Criar Pet
 
 ```json
 {
@@ -349,7 +372,7 @@ services:
 
 ---
 
-## Criar Veterinário
+### Criar Veterinário
 
 ```json
 {
@@ -364,7 +387,7 @@ services:
 
 ---
 
-## Criar Consulta
+### Criar Consulta
 
 ```json
 {
@@ -382,7 +405,7 @@ services:
 
 ---
 
-# Relacionamento das Entidades
+## Relacionamento das Entidades
 
 ```txt
 User
@@ -396,7 +419,7 @@ Consultation
 
 ---
 
-# Segurança e Validações
+## Segurança e Validações
 
 A API valida:
 
@@ -409,7 +432,7 @@ A API valida:
 
 ---
 
-# Recursos DevOps
+## Recursos DevOps
 
 O projeto inclui:
 
@@ -423,16 +446,16 @@ O projeto inclui:
 
 ---
 
-# Integrantes
+## Integrantes
 
-* João Victor Vendrameto - RM 563665 - 2TDSPV
-* Nicolas de Oliveira Jacob - RM 564205 - 2TDSPX
-* Gabriel Ambrósio Saraiva - RM 566552 - 2TDSPV
-* Vinicius Romaguera Cardozo - RM 562308 - 2TDSPX
-* Yuri Fuzinatto Garzoli Barreto - RM 561450 - 2TDSPX
+* João Victor Vendrameto
+* Nicolas de Oliveira Jacob
+* Gabriel Ambrósio Saraiva
+* Vinicius Romaguera Cardozo
+* Yuri Fuzinatto Garzoli Barreto
 
 ---
 
-# Licença
+## Licença
 
 Projeto desenvolvido para fins educacionais.
